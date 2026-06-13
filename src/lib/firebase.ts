@@ -1,7 +1,7 @@
-import { initializeApp, getApps } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
+import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -12,9 +12,31 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+function getApp(): FirebaseApp | null {
+  if (!firebaseConfig.apiKey) return null;
+  if (typeof window === 'undefined') return null;
+  if (getApps().length === 0) {
+    return initializeApp(firebaseConfig);
+  }
+  return getApps()[0];
+}
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
-export default app;
+function getAuthInstance(): Auth | null {
+  const app = getApp();
+  return app ? getAuth(app) : null;
+}
+
+function getDbInstance(): Firestore | null {
+  const app = getApp();
+  return app ? getFirestore(app) : null;
+}
+
+function getStorageInstance(): FirebaseStorage | null {
+  const app = getApp();
+  return app ? getStorage(app) : null;
+}
+
+export const app = getApp();
+export const auth = getAuthInstance();
+export const db = getDbInstance();
+export const storage = getStorageInstance();
