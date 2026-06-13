@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --primary: #538349;
+    --primary-light: #6b9c5e;
+    --primary-dark: #3d6235;
+    --secondary: #2c2c2c;
+    --accent: #f0f7ed;
+    --text: #1a1a1a;
+    --text-light: #666666;
+    --background: #ffffff;
+    --background-alt: #f8faf7;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background-color: var(--background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1 { font-size: 48px; }
+  h2 { font-size: 32px; }
+  h3 { font-size: 24px; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-sm font-medium
+           hover:bg-primary-light transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-sm font-medium
+           hover:bg-opacity-90 transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-md shadow-sm border border-gray-100;
+  }
+}
