@@ -3,6 +3,7 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+cybersphere-africa/
 
 # testing
 /coverage

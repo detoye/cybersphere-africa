@@ -1,9 +1,15 @@
+import Hero from '@/components/home/Hero';
+import TrustBar from '@/components/home/TrustBar';
+import ServicesOverview from '@/components/home/ServicesOverview';
+import CTASection from '@/components/home/CTASection';
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <h1 className="text-h1 font-heading font-bold text-primary">
-        Welcome to Cybersphere Africa
-      </h1>
-    </main>
+    <>
+      <Hero />
+      <TrustBar />
+      <ServicesOverview />
+      <CTASection />
+    </>
   );
 }
